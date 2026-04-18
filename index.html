@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>01.06</title>
+  <style>
+    body {
+      background: #0b0b0f;
+      color: #e6e6e6;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 22px;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .timer {
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .text {
+      max-width: 600px;
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    .hidden {
+      margin-top: 40px;
+      font-size: 12px;
+      opacity: 0.05;
+    }
+
+    .link {
+      margin-top: 30px;
+      display: none;
+    }
+
+    .link a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid #ffffff;
+      padding-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="title">процесс запущен</div>
+
+  <div class="timer" id="timer"></div>
+
+  <div class="text">
+    объяснение недоступно до завершения<br><br>
+    не анализируйте раньше времени<br><br>
+  </div>
+
+  <div class="hidden">
+    вы уже пытались это понять раньше
+  </div>
+
+  <div class="link" id="newLink">
+    <a href="https://disk.yandex.ru/d/XXXXXXX" target="_blank">доступ открыт</a>
+  </div>
+
+  <script>
+    const targetDate = new Date("June 1, 2026 00:00:00").getTime();
+
+    const x = setInterval(function () {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      if (distance > 0) {
+        document.getElementById("timer").innerHTML =
+          days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+      } else {
+        document.getElementById("timer").innerHTML = "завершено";
+        document.getElementById("newLink").style.display = "block";
+        clearInterval(x);
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
